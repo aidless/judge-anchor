@@ -1,0 +1,12 @@
+{
+  "verdict": "PASS",
+  "findings": [
+    "Anchor checks passed."
+  ],
+  "policy": {
+    "verifiable_min_tpr": 1.0,
+    "verifiable_max_fpr": 0.0,
+    "min_items_verifiable": 10,
+    "min_items_open": 5
+  }
+}

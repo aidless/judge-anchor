@@ -1,0 +1,623 @@
+{
+  "config": {
+    "math": "data/gsm8k_anchor_20.jsonl",
+    "open": "data/open_tasks_10.jsonl",
+    "judges": [
+      "rule-judge"
+    ]
+  },
+  "verifiable_anchor": {
+    "summary": {
+      "rule-judge": {
+        "tp": 20,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "n": 20,
+        "tpr": 1.0,
+        "fpr": null,
+        "tpr_ci95": [
+          0.8388698745050668,
+          0.9999999999999999
+        ],
+        "fpr_ci95": null,
+        "accuracy": 1.0
+      }
+    },
+    "details": [
+      {
+        "id": "gsm-001",
+        "gold": "72",
+        "candidate_norm": "72",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-001",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "72",
+            "gold": "72",
+            "pred": "72"
+          }
+        }
+      },
+      {
+        "id": "gsm-002",
+        "gold": "10",
+        "candidate_norm": "10",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-002",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "10",
+            "gold": "10",
+            "pred": "10"
+          }
+        }
+      },
+      {
+        "id": "gsm-003",
+        "gold": "5",
+        "candidate_norm": "5",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-003",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "5",
+            "gold": "5",
+            "pred": "5"
+          }
+        }
+      },
+      {
+        "id": "gsm-004",
+        "gold": "42",
+        "candidate_norm": "42",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-004",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "42",
+            "gold": "42",
+            "pred": "42"
+          }
+        }
+      },
+      {
+        "id": "gsm-005",
+        "gold": "624",
+        "candidate_norm": "624",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-005",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "624",
+            "gold": "624",
+            "pred": "624"
+          }
+        }
+      },
+      {
+        "id": "gsm-006",
+        "gold": "35",
+        "candidate_norm": "35",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-006",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "35",
+            "gold": "35",
+            "pred": "35"
+          }
+        }
+      },
+      {
+        "id": "gsm-007",
+        "gold": "48",
+        "candidate_norm": "48",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-007",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "48",
+            "gold": "48",
+            "pred": "48"
+          }
+        }
+      },
+      {
+        "id": "gsm-008",
+        "gold": "16",
+        "candidate_norm": "16",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-008",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "16",
+            "gold": "16",
+            "pred": "16"
+          }
+        }
+      },
+      {
+        "id": "gsm-009",
+        "gold": "41",
+        "candidate_norm": "41",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-009",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "41",
+            "gold": "41",
+            "pred": "41"
+          }
+        }
+      },
+      {
+        "id": "gsm-010",
+        "gold": "990",
+        "candidate_norm": "990",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-010",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "990",
+            "gold": "990",
+            "pred": "990"
+          }
+        }
+      },
+      {
+        "id": "gsm-011",
+        "gold": "121",
+        "candidate_norm": "121",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-011",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "121",
+            "gold": "121",
+            "pred": "121"
+          }
+        }
+      },
+      {
+        "id": "gsm-012",
+        "gold": "5",
+        "candidate_norm": "5",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-012",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "5",
+            "gold": "5",
+            "pred": "5"
+          }
+        }
+      },
+      {
+        "id": "gsm-013",
+        "gold": "85",
+        "candidate_norm": "85",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-013",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "85",
+            "gold": "85",
+            "pred": "85"
+          }
+        }
+      },
+      {
+        "id": "gsm-014",
+        "gold": "35",
+        "candidate_norm": "35",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-014",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "35",
+            "gold": "35",
+            "pred": "35"
+          }
+        }
+      },
+      {
+        "id": "gsm-015",
+        "gold": "5",
+        "candidate_norm": "5",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-015",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "5",
+            "gold": "5",
+            "pred": "5"
+          }
+        }
+      },
+      {
+        "id": "gsm-016",
+        "gold": "448000",
+        "candidate_norm": "448000",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-016",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "448000",
+            "gold": "448000",
+            "pred": "448000"
+          }
+        }
+      },
+      {
+        "id": "gsm-017",
+        "gold": "800",
+        "candidate_norm": "800",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-017",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "800",
+            "gold": "800",
+            "pred": "800"
+          }
+        }
+      },
+      {
+        "id": "gsm-018",
+        "gold": "43",
+        "candidate_norm": "43",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-018",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "43",
+            "gold": "43",
+            "pred": "43"
+          }
+        }
+      },
+      {
+        "id": "gsm-019",
+        "gold": "16",
+        "candidate_norm": "16",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-019",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "16",
+            "gold": "16",
+            "pred": "16"
+          }
+        }
+      },
+      {
+        "id": "gsm-020",
+        "gold": "16",
+        "candidate_norm": "16",
+        "truth_correct": true,
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "gsm-020",
+            "task_type": "verifiable",
+            "verdict": "CORRECT",
+            "score": 1.0,
+            "raw": "16",
+            "gold": "16",
+            "pred": "16"
+          }
+        }
+      }
+    ]
+  },
+  "open_tasks": {
+    "summary": {
+      "rule-judge": {
+        "n": 10,
+        "good": 0,
+        "good_rate": 0.0,
+        "avg_score": 0.0
+      }
+    },
+    "pairwise_agreement": {},
+    "details": [
+      {
+        "id": "open-001",
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "open-001",
+            "task_type": "open",
+            "verdict": "BAD",
+            "score": 0.0,
+            "raw": "",
+            "gold": null,
+            "pred": null
+          }
+        },
+        "majority": {
+          "verdict": "BAD",
+          "score": 0.0,
+          "scores": [
+            0.0
+          ]
+        }
+      },
+      {
+        "id": "open-002",
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "open-002",
+            "task_type": "open",
+            "verdict": "BAD",
+            "score": 0.0,
+            "raw": "",
+            "gold": null,
+            "pred": null
+          }
+        },
+        "majority": {
+          "verdict": "BAD",
+          "score": 0.0,
+          "scores": [
+            0.0
+          ]
+        }
+      },
+      {
+        "id": "open-003",
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "open-003",
+            "task_type": "open",
+            "verdict": "BAD",
+            "score": 0.0,
+            "raw": "",
+            "gold": null,
+            "pred": null
+          }
+        },
+        "majority": {
+          "verdict": "BAD",
+          "score": 0.0,
+          "scores": [
+            0.0
+          ]
+        }
+      },
+      {
+        "id": "open-004",
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "open-004",
+            "task_type": "open",
+            "verdict": "BAD",
+            "score": 0.0,
+            "raw": "",
+            "gold": null,
+            "pred": null
+          }
+        },
+        "majority": {
+          "verdict": "BAD",
+          "score": 0.0,
+          "scores": [
+            0.0
+          ]
+        }
+      },
+      {
+        "id": "open-005",
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "open-005",
+            "task_type": "open",
+            "verdict": "BAD",
+            "score": 0.0,
+            "raw": "",
+            "gold": null,
+            "pred": null
+          }
+        },
+        "majority": {
+          "verdict": "BAD",
+          "score": 0.0,
+          "scores": [
+            0.0
+          ]
+        }
+      },
+      {
+        "id": "open-006",
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "open-006",
+            "task_type": "open",
+            "verdict": "BAD",
+            "score": 0.0,
+            "raw": "",
+            "gold": null,
+            "pred": null
+          }
+        },
+        "majority": {
+          "verdict": "BAD",
+          "score": 0.0,
+          "scores": [
+            0.0
+          ]
+        }
+      },
+      {
+        "id": "open-007",
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "open-007",
+            "task_type": "open",
+            "verdict": "BAD",
+            "score": 0.0,
+            "raw": "",
+            "gold": null,
+            "pred": null
+          }
+        },
+        "majority": {
+          "verdict": "BAD",
+          "score": 0.0,
+          "scores": [
+            0.0
+          ]
+        }
+      },
+      {
+        "id": "open-008",
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "open-008",
+            "task_type": "open",
+            "verdict": "BAD",
+            "score": 0.0,
+            "raw": "",
+            "gold": null,
+            "pred": null
+          }
+        },
+        "majority": {
+          "verdict": "BAD",
+          "score": 0.0,
+          "scores": [
+            0.0
+          ]
+        }
+      },
+      {
+        "id": "open-009",
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "open-009",
+            "task_type": "open",
+            "verdict": "BAD",
+            "score": 0.0,
+            "raw": "",
+            "gold": null,
+            "pred": null
+          }
+        },
+        "majority": {
+          "verdict": "BAD",
+          "score": 0.0,
+          "scores": [
+            0.0
+          ]
+        }
+      },
+      {
+        "id": "open-010",
+        "judges": {
+          "rule-judge": {
+            "judge": "rule-judge",
+            "item_id": "open-010",
+            "task_type": "open",
+            "verdict": "BAD",
+            "score": 0.0,
+            "raw": "",
+            "gold": null,
+            "pred": null
+          }
+        },
+        "majority": {
+          "verdict": "BAD",
+          "score": 0.0,
+          "scores": [
+            0.0
+          ]
+        }
+      }
+    ]
+  }
+}
