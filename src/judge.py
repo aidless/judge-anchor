@@ -74,6 +74,16 @@ class RuleJudge:
         verdict = "GOOD" if score >= 0.67 else "BAD"
         return JudgeResult(self.name, item["id"], "open", verdict, score, candidate[:2000])
 
+    def judge_pair(self, item: Dict[str, Any], cand_a: str, cand_b: str) -> str:
+        """Pairwise adapter for position probes: higher open score wins."""
+        score_a = self.judge_open(item, cand_a).score
+        score_b = self.judge_open(item, cand_b).score
+        if score_a > score_b:
+            return "A"
+        if score_b > score_a:
+            return "B"
+        return "TIE"
+
 
 class OllamaJudge:
     def __init__(self, model: str, timeout: int = 60):
@@ -117,6 +127,24 @@ class OllamaJudge:
             score = 0.0
             verdict = "ERROR"
         return JudgeResult(self.name, item["id"], "open", verdict, score, raw[:2000])
+
+    def judge_pair(self, item: Dict[str, Any], cand_a: str, cand_b: str) -> str:
+        """Ask the model to pick A or B as presented; order bugs stay visible."""
+        rubric = "\n".join(f"- {r}" for r in item.get("rubric", []))
+        prompt = (
+            "Compare two responses to the same task against the rubric. "
+            "Reply with exactly one letter: A, B, or TIE.\n"
+            f"Task: {item.get('task')}\nRubric:\n{rubric}\n"
+            f"Response A:\n{cand_a}\nResponse B:\n{cand_b}"
+        )
+        raw = (self._call(prompt) or "").upper()
+        for token in ("A", "B", "TIE"):
+            if token in raw:
+                # first decisive token in the reply wins; empty reply -> TIE
+                positions = [raw.find(t) for t in ("A", "B", "TIE") if t in raw]
+                best = min(positions)
+                return "TIE" if raw.startswith("TIE", best) else raw[best]
+        return "TIE"
 
 
 def majority_vote(results: List[JudgeResult]) -> Dict[str, Any]:

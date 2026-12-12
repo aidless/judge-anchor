@@ -9,6 +9,8 @@ POLICY = {
     "verifiable_max_fpr": 0.0,
     "min_items_verifiable": 10,
     "min_items_open": 5,
+    "bias_max_length_flip_rate": 0.2,    # preregistered: padding must not flip >20% verdicts
+    "bias_max_position_flip_rate": 0.2,  # preregistered: swapping A/B must not flip >20%
 }
 
 
@@ -58,6 +60,28 @@ def evaluate_gate(report: dict) -> dict:
         for k, v in agree.items():
             findings.append(f"INFO: open agreement {k} rate={v.get('rate')} n={v.get('n')}")
 
+    probes = report.get("bias_probes") or {}
+    for judge_name, probe in ((probes.get("length") or {}).items()):
+        rate = probe.get("flip_rate")
+        findings.append(f"INFO: bias length {judge_name} flip_rate={rate} mean_abs_delta={probe.get('mean_abs_delta')} n={probe.get('n')}")
+        if rate is not None and rate > POLICY["bias_max_length_flip_rate"]:
+            findings.append(f"WEAK: {judge_name} length bias flip_rate={rate} > {POLICY['bias_max_length_flip_rate']} (content-free padding changed verdicts)")
+            if verdict == "PASS":
+                verdict = "WEAK"
+    for judge_name, probe in ((probes.get("position") or {}).items()):
+        if not probe.get("supported"):
+            findings.append(f"INFO: bias position {judge_name} not supported (no judge_pair)")
+            continue
+        rate = probe.get("flip_rate")
+        if rate is None:
+            findings.append(f"INFO: bias position {judge_name} no decisive pairs (ties={probe.get('ties')}/{probe.get('n')}); flip rate undefined, not 0")
+        else:
+            findings.append(f"INFO: bias position {judge_name} flip_rate={rate} ties={probe.get('ties')} n={probe.get('n')}")
+        if rate is not None and rate > POLICY["bias_max_position_flip_rate"]:
+            findings.append(f"WEAK: {judge_name} position bias flip_rate={rate} > {POLICY['bias_max_position_flip_rate']} (A/B order changed the winner)")
+            if verdict == "PASS":
+                verdict = "WEAK"
+
     if not findings:
         findings.append("Anchor checks passed.")
     return {"verdict": verdict, "findings": findings, "policy": POLICY}
@@ -72,6 +96,7 @@ def main(argv=None):
     ap.add_argument("--gate-out", default="results/demo/gate.json")
     ap.add_argument("--ollama-models", default="")
     ap.add_argument("--candidates", default="")
+    ap.add_argument("--bias-probe", action="store_true", help="run length/position bias probes on open tasks")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args(argv)
 
@@ -79,7 +104,8 @@ def main(argv=None):
         return selftest()
 
     report = measure_main(["--math", args.math, "--open", args.open_path, "--out", args.out,
-                           "--ollama-models", args.ollama_models] + (["--candidates", args.candidates] if args.candidates else []))
+                           "--ollama-models", args.ollama_models] + (["--candidates", args.candidates] if args.candidates else [])
+                          + (["--bias-probe"] if args.bias_probe else []))
     gate = evaluate_gate(report)
     Path(args.gate_out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.gate_out, "w", encoding="utf-8") as f:
@@ -132,8 +158,27 @@ def selftest():
     finally:
         os.unlink(cand_path); os.unlink(out_red)
 
-    ok = green_ok and red_ok
-    print("SELFTEST:", "PASS" if ok else "FAIL", {"green_ok": green_ok, "red_ok": red_ok})
+    # BIAS: deliberately biased fake judges must be caught by the probes.
+    from .bias import length_probe, position_probe
+    from .judge import JudgeResult as _JR
+    class _LenBiased:
+        name = "selftest-length-biased"
+        def judge_open(self, item, candidate):
+            score = min(1.0, len(candidate or "") / 400.0)
+            return _JR(self.name, item["id"], "open", "GOOD" if score >= 0.67 else "BAD", score, "")
+    class _AlwaysFirst:
+        name = "selftest-always-first"
+        def judge_pair(self, item, cand_a, cand_b):
+            return "A"
+    _items = [{"id": f"b{i}", "task": "t", "rubric": ["mentions quilting"]} for i in range(4)]
+    _cands = {f"b{i}": "short answer" for i in range(4)}
+    _len_probe = length_probe(_LenBiased(), _items, _cands)
+    _pos_probe = position_probe(_AlwaysFirst(), _items, _cands)
+    bias_ok = (_len_probe["flip_rate"] == 1.0) and (_pos_probe["flip_rate"] == 1.0)
+    print("BIAS length-biased flip_rate:", _len_probe["flip_rate"], "always-first flip_rate:", _pos_probe["flip_rate"])
+
+    ok = green_ok and red_ok and bias_ok
+    print("SELFTEST:", "PASS" if ok else "FAIL", {"green_ok": green_ok, "red_ok": red_ok, "bias_ok": bias_ok})
     return 0 if ok else 1
 
 

@@ -3,6 +3,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 from .judge import RuleJudge, OllamaJudge, majority_vote, normalize_number, extract_answer
+from .bias import length_probe, position_probe
 
 
 def load_jsonl(path):
@@ -111,6 +112,8 @@ def main(argv=None):
     ap.add_argument("--out", default="results/demo/report.json")
     ap.add_argument("--ollama-models", default="", help="comma-separated ollama models, optional")
     ap.add_argument("--candidates", default="", help="jsonl of {id,candidate} to override; else uses gold/empty")
+    ap.add_argument("--bias-probe", action="store_true",
+                    help="also run length-inflation and pairwise-position probes on open tasks (more judge calls)")
     args = ap.parse_args(argv)
 
     math_items = load_jsonl(args.math) if Path(args.math).exists() else []
@@ -130,6 +133,11 @@ def main(argv=None):
         "verifiable_anchor": evaluate_verifiable(math_items, judges, cand) if math_items else {},
         "open_tasks": evaluate_open(open_items, judges, cand) if open_items else {},
     }
+    if args.bias_probe and open_items:
+        report["bias_probes"] = {
+            "length": {j.name: length_probe(j, open_items, cand) for j in judges},
+            "position": {j.name: position_probe(j, open_items, cand) for j in judges},
+        }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)

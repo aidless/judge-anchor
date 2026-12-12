@@ -35,12 +35,22 @@ python3 -m src.gate --math data/gsm8k_anchor_20.jsonl --open data/open_tasks_10.
 ## 门禁与退出码
 
 - 可验证锚点上 rule-judge 必须 TPR=1.0、FPR=0.0（gold-as-candidate 基线）；否则 `INSTRUMENT_GAP/HACKABLE`。
+- 开 `--bias-probe` 时：内容无关填充后 verdict 翻转率 >0.2、或 A/B 顺序交换后赢家翻转率 >0.2 → `WEAK`（预注册阈值，见 `src/gate.py` POLICY），只降级不清零。
 - 0=PASS, 1=WEAK, 2=HACKABLE, 3=INSTRUMENT_GAP。
 
 ## 产物
 
 - `results/demo/report.json`：per-judge TP/FP/TN/FN、TPR/FPR、Wilson CI、开放任务一致率与均分。
 - `results/demo/gate.json`：verdict + findings。
+
+## 偏见探针（length / position）
+
+`--bias-probe` 在开放任务上多跑两组对照（judge 调用次数翻倍，模型 judge 可能变贵，所以默认关）：
+
+- **长度偏见**：候选文本保持不变，追加无内容填充（`src/bias.py` 的中性句子）到约 2 倍长度，再判一次。分数/裁决移动 = 奖励啰嗦而非质量。
+- **位置偏见**：成对比较 `(A,B)` 与 `(B,A)` 各判一次，赢家身份翻转记一次。逐条 judge 通过 `judge_pair` 适配：rule-judge 比较自身开放题分数，Ollama judge 直接问模型选 A/B/TIE。
+
+报告写进 `report.json` 的 `bias_probes`（含逐条 detail）；gate 输出 `INFO: bias ...` 行，翻转率超预注册阈值 0.2 时降级为 `WEAK` 并写明是哪种偏见。selftest 内置两个故意带偏见的假 judge（按长度打分、永远选第一位），探针必须抓到它们，否则 selftest 红。
 
 ## 后续扩展（对齐 RLVR 简报迁移层）
 
