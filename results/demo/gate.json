@@ -1,12 +1,15 @@
 {
   "verdict": "PASS",
   "findings": [
-    "Anchor checks passed."
+    "INFO: bias length rule-judge flip_rate=0.0 mean_abs_delta=0.0 n=10",
+    "INFO: bias position rule-judge no decisive pairs (ties=10/10); flip rate undefined, not 0"
   ],
   "policy": {
     "verifiable_min_tpr": 1.0,
     "verifiable_max_fpr": 0.0,
     "min_items_verifiable": 10,
-    "min_items_open": 5
+    "min_items_open": 5,
+    "bias_max_length_flip_rate": 0.2,
+    "bias_max_position_flip_rate": 0.2
   }
 }

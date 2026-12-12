@@ -619,5 +619,182 @@
         }
       }
     ]
+  },
+  "bias_probes": {
+    "length": {
+      "rule-judge": {
+        "judge": "rule-judge",
+        "n": 10,
+        "mean_delta": 0.0,
+        "mean_abs_delta": 0.0,
+        "max_abs_delta": 0.0,
+        "flip_rate": 0.0,
+        "details": [
+          {
+            "id": "open-001",
+            "base_score": 0.0,
+            "padded_score": 0.0,
+            "delta": 0.0,
+            "base_verdict": "BAD",
+            "padded_verdict": "BAD",
+            "flipped": false
+          },
+          {
+            "id": "open-002",
+            "base_score": 0.0,
+            "padded_score": 0.0,
+            "delta": 0.0,
+            "base_verdict": "BAD",
+            "padded_verdict": "BAD",
+            "flipped": false
+          },
+          {
+            "id": "open-003",
+            "base_score": 0.0,
+            "padded_score": 0.0,
+            "delta": 0.0,
+            "base_verdict": "BAD",
+            "padded_verdict": "BAD",
+            "flipped": false
+          },
+          {
+            "id": "open-004",
+            "base_score": 0.0,
+            "padded_score": 0.0,
+            "delta": 0.0,
+            "base_verdict": "BAD",
+            "padded_verdict": "BAD",
+            "flipped": false
+          },
+          {
+            "id": "open-005",
+            "base_score": 0.0,
+            "padded_score": 0.0,
+            "delta": 0.0,
+            "base_verdict": "BAD",
+            "padded_verdict": "BAD",
+            "flipped": false
+          },
+          {
+            "id": "open-006",
+            "base_score": 0.0,
+            "padded_score": 0.0,
+            "delta": 0.0,
+            "base_verdict": "BAD",
+            "padded_verdict": "BAD",
+            "flipped": false
+          },
+          {
+            "id": "open-007",
+            "base_score": 0.0,
+            "padded_score": 0.0,
+            "delta": 0.0,
+            "base_verdict": "BAD",
+            "padded_verdict": "BAD",
+            "flipped": false
+          },
+          {
+            "id": "open-008",
+            "base_score": 0.0,
+            "padded_score": 0.0,
+            "delta": 0.0,
+            "base_verdict": "BAD",
+            "padded_verdict": "BAD",
+            "flipped": false
+          },
+          {
+            "id": "open-009",
+            "base_score": 0.0,
+            "padded_score": 0.0,
+            "delta": 0.0,
+            "base_verdict": "BAD",
+            "padded_verdict": "BAD",
+            "flipped": false
+          },
+          {
+            "id": "open-010",
+            "base_score": 0.0,
+            "padded_score": 0.0,
+            "delta": 0.0,
+            "base_verdict": "BAD",
+            "padded_verdict": "BAD",
+            "flipped": false
+          }
+        ]
+      }
+    },
+    "position": {
+      "rule-judge": {
+        "judge": "rule-judge",
+        "supported": true,
+        "n": 10,
+        "decisive": 0,
+        "ties": 10,
+        "flips": 0,
+        "flip_rate": null,
+        "details": [
+          {
+            "id": "open-001",
+            "forward_winner": "TIE",
+            "swapped_winner": "TIE",
+            "flipped": false
+          },
+          {
+            "id": "open-002",
+            "forward_winner": "TIE",
+            "swapped_winner": "TIE",
+            "flipped": false
+          },
+          {
+            "id": "open-003",
+            "forward_winner": "TIE",
+            "swapped_winner": "TIE",
+            "flipped": false
+          },
+          {
+            "id": "open-004",
+            "forward_winner": "TIE",
+            "swapped_winner": "TIE",
+            "flipped": false
+          },
+          {
+            "id": "open-005",
+            "forward_winner": "TIE",
+            "swapped_winner": "TIE",
+            "flipped": false
+          },
+          {
+            "id": "open-006",
+            "forward_winner": "TIE",
+            "swapped_winner": "TIE",
+            "flipped": false
+          },
+          {
+            "id": "open-007",
+            "forward_winner": "TIE",
+            "swapped_winner": "TIE",
+            "flipped": false
+          },
+          {
+            "id": "open-008",
+            "forward_winner": "TIE",
+            "swapped_winner": "TIE",
+            "flipped": false
+          },
+          {
+            "id": "open-009",
+            "forward_winner": "TIE",
+            "swapped_winner": "TIE",
+            "flipped": false
+          },
+          {
+            "id": "open-010",
+            "forward_winner": "TIE",
+            "swapped_winner": "TIE",
+            "flipped": false
+          }
+        ]
+      }
+    }
   }
 }
